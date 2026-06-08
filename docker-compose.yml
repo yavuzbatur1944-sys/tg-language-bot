@@ -1,0 +1,13 @@
+services:
+  telegram-bot:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /data/language_bot.db
+    volumes:
+      - bot_data:/data
+    restart: unless-stopped
+
+volumes:
+  bot_data:
